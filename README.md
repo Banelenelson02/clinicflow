@@ -27,10 +27,10 @@ ClinicFlow is a portfolio project exploring how small clinics can coordinate app
 | Layer | Technology |
 | --- | --- |
 | Frontend | React, TypeScript, Tailwind CSS |
-| Backend | Node.js, Express.js |
+| Backend | Node.js, TypeScript, Express.js |
 | Database | MongoDB, Mongoose |
 | API client | Axios |
-| Testing | Vitest, Supertest |
+| Testing | Vitest, Supertest, React Testing Library |
 
 ## Architecture
 
@@ -45,22 +45,39 @@ flowchart LR
 
 ```text
 clinicflow/
-  frontend/
-  backend/
+  frontend/        # React application (planned)
+    README.md
+  backend/         # Express REST API (planned)
+    README.md
+  tests/           # Cross-service acceptance tests (planned)
+    README.md
   docs/
+    README.md
     architecture.md
+    api-contract.md
+    implementation.md
     roadmap.md
+  .github/
+    README.md
+  .gitignore
   README.md
 ```
 
 ## Documentation
 
+- [Engineering documentation index](docs/README.md)
 - [System architecture](docs/architecture.md)
+- [API contract](docs/api-contract.md)
+- [Implementation guide](docs/implementation.md)
 - [Development roadmap](docs/roadmap.md)
+- [Frontend file-by-file plan](frontend/README.md)
+- [Backend file-by-file plan](backend/README.md)
+- [Testing strategy](tests/README.md)
+- [CI and Git workflow](.github/README.md)
 
 ## Getting started
 
-Local setup instructions will be added once the frontend and backend are initialized.
+The first implementation step is the Express health endpoint on the feature/backend-foundation branch. Follow the [implementation guide](docs/implementation.md). Local setup commands will be documented and verified as the frontend and backend are initialized.
 
 ## Privacy and safety
 
