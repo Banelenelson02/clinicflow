@@ -1,5 +1,6 @@
 import express, { type ErrorRequestHandler } from "express";
 import { patientRoutes } from "./routes/patients.js";
+import { appointmentRoutes } from "./routes/appointments.js";
 import { ApiError } from "./utils/ApiError.js";
 
 /** Construct the app without starting a server, so tests can exercise it. */
@@ -26,6 +27,7 @@ export function createApp(isDatabaseConnected: () => boolean = () => false) {
   });
 
   app.use("/api/v1/patients", patientRoutes(isDatabaseConnected));
+  app.use("/api/v1/appointments", appointmentRoutes(isDatabaseConnected));
 
   app.use((_req, res) => {
     res.status(404).json({

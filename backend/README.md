@@ -125,3 +125,7 @@ Configuration, database connection and readiness tests are added; their results 
 ## Phase 5: patient registration
 
 GET and POST /api/v1/patients are implemented with Zod validation, a Mongoose schema, controller/service separation and a unique MongoDB index. The server initializes the patient model before listening. Use only Demo Patient followed by 1–12 digits and DEMO- followed by 1–12 digits. Duplicates return 409 and unavailable database connections return 503. The API remains bound to loopback for the local demo. CI verification pending; no public deployment yet.
+
+## Phase 6: appointment scheduling
+
+GET and POST /api/v1/appointments support daily listing and booking an existing synthetic patient. A compound unique index prevents duplicate patient/time bookings. Multiple patients may book the same time; capacity and cancellation/rebooking policy are outside this slice. Date filters use Johannesburg UTC+02:00 and valid calendar dates in 2000–2099. Times are stored as UTC. New appointments start scheduled, with nullable lifecycle timestamps. Status transitions are deferred to Phase 7. Verification pending.

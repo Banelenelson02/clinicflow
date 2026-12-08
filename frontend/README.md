@@ -107,3 +107,7 @@ The frontend workflow uses Ubuntu 24.04, starts a disposable MongoDB instance an
 ## Phase 5: patient registration
 
 The Patients page calls GET and POST /api/v1/patients via Axios. It shows loading, error, retry, empty and successful registration states. Use names like Demo Patient 01 and references like DEMO-001. Real names and extra data fields are not accepted by the API. Browser CI checks registration, persistence after reload and duplicate rejection on desktop and mobile.
+
+## Phase 6: appointment scheduling
+
+Choose a date in the Appointments workspace, select a registered demo patient and enter a visit time in SAST. Axios calls GET /api/v1/appointments with the date filter and POST /api/v1/appointments with an explicit +02:00 timestamp. The schedule displays persisted bookings sorted by time, with status badges. Check-in and consultation controls are intentionally deferred to Phase 7. CI checks booking, reload persistence and duplicate rejection. Verification pending.
