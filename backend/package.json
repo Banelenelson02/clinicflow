@@ -12,7 +12,7 @@
     "start": "node --env-file-if-exists=.env dist/server.js",
     "typecheck": "tsc --noEmit -p tsconfig.json && tsc --noEmit -p tsconfig.test.json",
     "test": "vitest run --exclude '**/*.integration.test.ts'",
-    "test:integration": "vitest run tests/database.integration.test.ts"
+    "test:integration": "vitest run tests/*.integration.test.ts"
   },
   "dependencies": {
     "express": "^5.1.0",

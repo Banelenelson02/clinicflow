@@ -1,10 +1,13 @@
 import { createApp } from "./app.js";
+import { Patient } from "./models/Patient.js";
 import { loadConfig } from "./config/env.js";
 import { connectDatabase, disconnectDatabase, isDatabaseConnected } from "./config/database.js";
 
 async function main() {
   const config = loadConfig();
   await connectDatabase(config);
+  // Ensure the uniqueness constraint is ready before accepting registrations.
+  await Patient.init();
   const server = createApp(isDatabaseConnected).listen(config.PORT, "127.0.0.1");
   server.once("listening", () => {
     console.log(`ClinicFlow API listening on http://127.0.0.1:${config.PORT}`);
