@@ -1,40 +1,34 @@
 # Development roadmap
 
-Target: working portfolio demo by 18 December 2026. Internship application deadline: 15 December 2026. Apply before the deadline even if this project is incomplete.
+Target: working portfolio demo by 18 December 2026. Dates are planning targets, not completed milestones.
+
+Follow the [implementation guide](implementation.md) for branch-by-branch work and the [documentation index](README.md) for file responsibilities.
 
 ## Phase 1: foundation
 
-- [x] Create repository and initial documentation.
+- [x] Create repository, architecture, API contract and file-by-file implementation guides.
+- [ ] Initialize Express/TypeScript backend and test health endpoint.
+- [ ] Configure environment variables, MongoDB connection and isolated test database.
 - [ ] Initialize React, TypeScript and Tailwind frontend.
-- [ ] Initialize Express backend and health endpoint.
-- [ ] Configure environment variables and MongoDB connection.
 - [ ] Create shared Axios client.
 
-## Phase 2: core API
+## Phase 2: vertical feature slices
 
-- [ ] Implement patient and appointment schemas.
-- [ ] Add validation and REST endpoints.
-- [ ] Implement appointment status transitions and queue ordering.
-- [ ] Seed fictional patient data.
-- [ ] Add backend tests with Supertest.
+- [ ] Patient schema, registration API, frontend form/list and tests.
+- [ ] Appointment schema, booking API, frontend form/table and tests.
+- [ ] Atomic status transitions, queue API, frontend queue and tests.
+- [ ] Daily statistics API, dashboard and tests.
+- [ ] Seed deterministic fictional records.
 
-## Phase 3: user interface
+## Phase 3: demo and quality
 
-- [ ] Build receptionist dashboard and appointment form.
-- [ ] Display queue and status controls.
-- [ ] Build clinician view and operational statistics.
-- [ ] Handle loading, empty and error states.
-- [ ] Check mobile layout and accessibility.
-
-## Phase 4: demo and quality
-
-- [ ] Add frontend tests with Vitest.
-- [ ] Verify the full patient flow.
-- [ ] Document local setup and environment variables.
-- [ ] Add screenshots or recorded demo.
+- [ ] Complete loading, error, empty and accessibility states.
+- [ ] Run lint, build, unit and integration tests.
+- [ ] Verify cross-service acceptance scenarios.
+- [ ] Add GitHub Actions CI, screenshots and verified setup instructions.
 - [ ] Publish a restricted or read-only synthetic demo if feasible.
 - [ ] Update README to reflect only implemented features.
 
 ## Learning checkpoints
 
-Explain how an Axios request reaches an Express route, how Mongoose validates and persists a document, and how errors propagate back to React. Be able to explain the data model and tests independently.
+Explain how an Axios request reaches an Express route, how Mongoose validates and persists a document, and how errors propagate back to React. Explain the data model, atomic status updates, tests and security boundaries independently.
