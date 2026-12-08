@@ -1,0 +1,78 @@
+# ClinicFlow backend
+
+**Status:** Design only. No API or database connection has been implemented yet.
+
+## Purpose
+
+Expose a JSON REST API for patient registration, appointment scheduling, queue state transitions and daily operational statistics. Node.js runs JavaScript; Express handles routing and HTTP middleware; MongoDB stores documents; Mongoose defines schemas and provides database access. Use TypeScript for the application code.
+
+## Planned file structure and responsibilities
+
+| File | Responsibility and implementation |
+| --- | --- |
+| package.json | Define Node/TypeScript project; add Express, Mongoose, CORS, dotenv (if needed), Zod, development tooling (tsx, TypeScript, Vitest, Supertest, types). Scripts: dev, build, start, lint, test, seed. |
+| package-lock.json | Generate using npm and commit. |
+| tsconfig.json | Strict TypeScript, Node-compatible modules, output dist/; select module settings consistently with package.json. |
+| eslint.config.js | Lint TypeScript using a compatible generated or configured ESLint setup. |
+| .env.example | Document PORT=4000, MONGODB_URI, FRONTEND_ORIGIN=http://localhost:5173 and NODE_ENV=development with safe placeholder values. |
+| src/config/env.ts | Parse and validate configuration at startup; fail clearly without printing secrets. |
+| src/config/database.ts | Connect and disconnect Mongoose; handle connection failure. |
+| src/app.ts | Construct Express app, JSON size limits, CORS, routes, not-found and error middleware. Export app factory without listening for tests. |
+| src/server.ts | Load config, connect database, start HTTP listener; handle shutdown. |
+| src/types/clinic.ts | Shared status literals and backend domain types. |
+| src/models/Patient.ts | Define patient schema; required fictional displayName, unique demoReference, timestamps. |
+| src/models/Appointment.ts | Define appointment schema; patientId reference, scheduledAt, status, nullable lifecycle timestamps, timestamps and indexes for daily/queue queries. |
+| src/validators/patient.ts | Validate creation payload; trim input, enforce length and reference format, reject unexpected fields. |
+| src/validators/appointment.ts | Validate booking payload, date filter, ObjectId and requested status. |
+| src/middleware/validate.ts | Validate request body/query/params with runtime schemas before controller logic. |
+| src/middleware/errorHandler.ts | Return consistent JSON errors; map duplicate keys to 409, malformed requests to 400, unexpected errors to 500. |
+| src/middleware/notFound.ts | Return 404 JSON for unknown routes. |
+| src/utils/ApiError.ts | Define application errors carrying HTTP status and safe message. |
+| src/utils/dayRange.ts | Convert YYYY-MM-DD in Africa/Johannesburg into inclusive UTC start and exclusive UTC end. |
+| src/utils/statusTransitions.ts | Define allowed transitions and timestamp updates as pure business rules. |
+| src/services/patientService.ts | Create/list patient documents; handle duplicate reference conflicts. |
+| src/services/appointmentService.ts | Verify patient exists, create appointment, list by date, enforce atomic status updates and timestamps. |
+| src/services/queueService.ts | Query waiting/in-consultation appointments by scheduled day; sort waiting by check-in timestamp then ID; return patient display details. |
+| src/services/statsService.ts | Count statuses and calculate mean valid wait time for checked-in appointments with consultation start times. |
+| src/controllers/patientController.ts | Translate HTTP request to patient service call and send status/response. |
+| src/controllers/appointmentController.ts | Translate booking, listing and transition requests to services. |
+| src/controllers/queueController.ts | Return requested day's queue. |
+| src/controllers/statsController.ts | Return requested day's metrics. |
+| src/routes/patients.ts | Bind GET and POST patient endpoints to validation and controllers. |
+| src/routes/appointments.ts | Bind GET/POST appointments and PATCH status endpoints. |
+| src/routes/queue.ts | Bind GET queue endpoint. |
+| src/routes/stats.ts | Bind GET daily stats endpoint. |
+| src/seed/seed.ts | Insert deterministic fictional demo patients and appointments; require explicit demo DB target and never delete arbitrary records. |
+| tests/setup.ts | Connect isolated test DB and clean only test data; refuse non-test database names. |
+| tests/health.test.ts | Verify health and unknown-route responses without a live database. |
+| tests/patients.test.ts | Verify creation, list, invalid fields, and duplicate references. |
+| tests/appointments.test.ts | Verify missing patient, booking, transitions, duplicate check-in and concurrent updates. |
+| tests/queue.test.ts | Verify filtering, ordering and removal after completion. |
+| tests/stats.test.ts | Verify status counts, average wait, missing timestamps and empty days. |
+| tests/dayRange.test.ts | Verify Johannesburg day boundaries. |
+
+## Request lifecycle
+
+Route → validation middleware → controller → service → Mongoose model → MongoDB → JSON response. Business logic belongs in services rather than route definitions. Handle expected errors centrally. For Express versions with different async error behavior, ensure rejected promises reach the error middleware.
+
+## Implementation sequence
+
+1. Initialize Node, TypeScript and Express; write app.ts/server.ts and GET /health.
+2. Add config validation, database connection and isolated test config.
+3. Implement patient schema, validators, route, controller, service and tests.
+4. Implement appointment booking and state transitions, using a conditional findOneAndUpdate filter on both ID and prior status to prevent races.
+5. Implement queue and daily statistics.
+6. Seed fictional data, test failure paths and review deployment constraints.
+
+## Completion criteria
+
+- Health endpoint and all documented routes respond with expected JSON and HTTP codes.
+- Invalid payloads, dates and ObjectIds return 400; missing records 404; conflicts 409.
+- No duplicate check-in or invalid state transition is accepted.
+- Secrets remain in local environment variables, not source control.
+- Public demo must be read-only or have proper authentication/authorization before exposing mutations.
+- Backend build, lint and tests pass.
+
+## Learning checkpoint
+
+Be able to explain Express middleware and routing, a MongoDB document vs a relational row, Mongoose schema validation, controller vs service responsibilities, atomic conditional updates and why an HTTP status code matters.
