@@ -4,7 +4,7 @@ import { getSystemStatus } from './system';
 
 vi.mock('./client', () => ({ api: { get: vi.fn() } }));
 const get = vi.mocked(api.get);
-beforeEach(() => get.mockReset());
+beforeEach(() => { get.mockReset(); });
 
 describe('system health contract', () => {
   it('requires the Express health and readiness response shapes', async () => {

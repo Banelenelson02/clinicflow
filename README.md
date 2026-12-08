@@ -12,7 +12,7 @@
 
 ClinicFlow is a portfolio project exploring how small clinics can coordinate appointments and patient queues through a single web application. It aims to reduce administrative friction and make patient flow visible to clinic staff.
 
-**Status:** Planning and implementation in progress. No working demo is available yet.
+**Status:** Express API and MongoDB connection verified by CI. React workspace and Axios health checks implemented on the frontend foundation branch; verification pending. Patient operations and public deployment are not yet implemented.
 
 ## Planned features
 
@@ -22,7 +22,7 @@ ClinicFlow is a portfolio project exploring how small clinics can coordinate app
 - Clinician dashboard and daily operational statistics.
 - Average waiting time calculated from check-in and consultation timestamps.
 
-## Planned technology stack
+## Technology stack
 
 | Layer | Technology |
 | --- | --- |
@@ -45,9 +45,9 @@ flowchart LR
 
 ```text
 clinicflow/
-  frontend/        # React application (planned)
+  frontend/        # React application
     README.md
-  backend/         # Express REST API (planned)
+  backend/         # Express REST API
     README.md
   tests/           # Cross-service acceptance tests (planned)
     README.md
@@ -77,7 +77,7 @@ clinicflow/
 
 ## Getting started
 
-The first implementation step is the Express health endpoint on the feature/backend-foundation branch. Follow the [implementation guide](docs/implementation.md). Local setup commands will be documented and verified as the frontend and backend are initialized.
+Use Node.js 22 (22.12+), npm and a local MongoDB instance. Follow the [backend setup](backend/README.md) and [frontend setup](frontend/README.md). Start the backend on port 4000 and the frontend on port 5173 in separate terminals. Vite proxies local API requests to Express. The dashboard displays actual API and database connectivity; the workflow pages are placeholders until the next vertical slices are implemented. No public deployment is configured.
 
 ## Privacy and safety
 

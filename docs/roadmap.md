@@ -1,6 +1,6 @@
 # Development roadmap
 
-Target: working portfolio demo by 18 December 2026. Dates are planning targets, not completed milestones.
+Target: working portfolio demo by 12 December 2026 (revised MVP target). Dates are planning targets, not completed milestones.
 
 Follow the [implementation guide](implementation.md) for branch-by-branch work and the [documentation index](README.md) for file responsibilities.
 
@@ -8,9 +8,9 @@ Follow the [implementation guide](implementation.md) for branch-by-branch work a
 
 - [x] Create repository, architecture, API contract and file-by-file implementation guides.
 - [x] Initialize Express/TypeScript backend and test health endpoint (PR #1; CI passed).
-- [ ] Configure environment variables, MongoDB connection and isolated test database.
-- [ ] Initialize React, TypeScript and Tailwind frontend.
-- [ ] Create shared Axios client.
+- [x] Configure environment variables, MongoDB connection and isolated test database (PR #2; PR and main CI passed).
+- [ ] Initialize React, TypeScript and Tailwind frontend (implemented; pending CI).
+- [ ] Create shared Axios client (implemented; pending CI).
 
 ## Phase 2: vertical feature slices
 

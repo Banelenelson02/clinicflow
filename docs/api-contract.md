@@ -1,6 +1,8 @@
 # API contract (planned)
 
-Base URL: http://localhost:4000/api/v1. Health endpoint: GET /health (outside versioned prefix).
+Backend domain base URL: http://127.0.0.1:4000/api/v1. Frontend Axios uses a same-origin base URL of / and Vite proxies /api, /health and /ready to Express. Health and readiness endpoints are implemented; the domain endpoints below remain planned.
+
+GET /health returns 200 with { "data": { "status": "ok", "service": "clinicflow-backend" } }. GET /ready returns 200 with { "data": { "status": "ready", "database": "connected" } } when Mongoose reports a connected state, or 503 with a DATABASE_UNAVAILABLE error otherwise.
 
 JSON success envelope: { "data": ... }. Error envelope: { "error": { "code": "VALIDATION_ERROR", "message": "A safe explanation" } }. Codes include VALIDATION_ERROR, NOT_FOUND, CONFLICT and INTERNAL_ERROR. Do not return stack traces. Use 200 for reads/updates and 201 for creation.
 
