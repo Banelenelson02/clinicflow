@@ -38,6 +38,7 @@ export default function AppointmentsPage() {
   }, [day, revision]);
 
   function changeDay(value: string) {
+    if (value === day) return;
     setDay(value);
     setError('');
     setLoading(validDay(value));
