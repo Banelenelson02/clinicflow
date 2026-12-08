@@ -1,6 +1,6 @@
 # ClinicFlow backend
 
-**Status:** Design only. No API or database connection has been implemented yet.
+**Status:** Express foundation implemented on the feature branch; build and test verification pending. MongoDB and domain endpoints are not implemented yet.
 
 ## Purpose
 
@@ -76,3 +76,32 @@ Route → validation middleware → controller → service → Mongoose model �
 ## Learning checkpoint
 
 Be able to explain Express middleware and routing, a MongoDB document vs a relational row, Mongoose schema validation, controller vs service responsibilities, atomic conditional updates and why an HTTP status code matters.
+
+## Phase 2: running the foundation
+
+Use Node.js 22 or newer (CI uses Node 22).
+
+```bash
+cd backend
+npm install
+npm run typecheck
+npm run build
+npm test
+npm run dev
+```
+
+In a separate terminal:
+
+```bash
+curl http://127.0.0.1:4000/health
+```
+
+Expected response (not a recorded test result):
+
+```json
+{"data":{"status":"ok","service":"clinicflow-backend"}}
+```
+
+The server listens on loopback by default. The PORT variable can be set in the shell, e.g. PORT=4001 npm run dev; .env.example is illustrative and is not automatically loaded in this phase. The health route indicates the process is responding, not that MongoDB is connected. The app factory is tested independently of the listening server.
+
+Five Supertest cases cover health, response headers, unknown routes, malformed JSON and oversized payloads. The backend CI workflow installs dependencies, typechecks, builds and runs tests. A dependency lockfile and ESLint configuration are still pending; commit the generated lockfile before treating installs as reproducible. 
