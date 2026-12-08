@@ -1,6 +1,6 @@
 # API contract (planned)
 
-Backend domain base URL: http://127.0.0.1:4000/api/v1. Frontend Axios uses a same-origin base URL of / and Vite proxies /api, /health and /ready to Express. Health and readiness endpoints are implemented; the domain endpoints below remain planned.
+Backend domain base URL: http://127.0.0.1:4000/api/v1. Frontend Axios uses a same-origin base URL of / and Vite proxies /api, /health and /ready to Express. Health, readiness and patient registration endpoints are implemented; appointments, queue and statistics remain planned.
 
 GET /health returns 200 with { "data": { "status": "ok", "service": "clinicflow-backend" } }. GET /ready returns 200 with { "data": { "status": "ready", "database": "connected" } } when Mongoose reports a connected state, or 503 with a DATABASE_UNAVAILABLE error otherwise.
 
@@ -12,7 +12,7 @@ POST /patients body:
 ```json
 {"displayName":"Demo Patient 01","demoReference":"DEMO-001"}
 ```
-Returns 201 and patient with id, displayName, demoReference, createdAt. Require nonempty display name and unique demo reference matching DEMO-[digits]. GET /patients returns array of patients.
+Returns 201 and patient with id, displayName, demoReference, createdAt. Require a fictional display name matching Demo Patient followed by 1–12 digits, and a unique reference matching DEMO- followed by 1–12 digits. Reject additional fields. Duplicate references return 409, including concurrent submissions. GET /patients returns array of patients.
 
 ## Appointments
 

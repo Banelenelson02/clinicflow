@@ -121,3 +121,7 @@ TEST_MONGODB_URI=mongodb://127.0.0.1:27017 TEST_MONGODB_DB_NAME=clinicflow_test 
 The integration tests verify ping and write/read/delete of a uniquely identified synthetic document. Test database names must end in _test. CI starts a temporary MongoDB service. No external database account is needed for CI.
 
 Configuration, database connection and readiness tests are added; their results must be verified before marking Phase 3 complete. The lockfile and lint setup remain pending.
+
+## Phase 5: patient registration
+
+GET and POST /api/v1/patients are implemented with Zod validation, a Mongoose schema, controller/service separation and a unique MongoDB index. The server initializes the patient model before listening. Use only Demo Patient followed by 1–12 digits and DEMO- followed by 1–12 digits. Duplicates return 409 and unavailable database connections return 503. The API remains bound to loopback for the local demo. CI verification pending; no public deployment yet.

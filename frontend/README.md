@@ -1,6 +1,6 @@
 # ClinicFlow frontend
 
-**Status:** Frontend foundation implemented; CI verification pending. Patient registration, booking, queue operations and statistics remain planned. The list below includes both implemented and future files.
+**Status:** Frontend foundation passed PR CI. Patient registration implemented; verification pending. Booking, queue operations and statistics remain planned. The list below includes both implemented and future files.
 
 ## Purpose
 
@@ -103,3 +103,7 @@ npm run build
 ```
 
 The frontend workflow uses Ubuntu 24.04, starts a disposable MongoDB instance and Express server, serves the production build through Vite preview and checks desktop and phone-sized layouts with Playwright. Tests verify navigation, live backend readiness, API failure states and the absence of invented metrics. No results are claimed until CI reports them. Dependency lockfiles and lint setup remain pending.
+
+## Phase 5: patient registration
+
+The Patients page calls GET and POST /api/v1/patients via Axios. It shows loading, error, retry, empty and successful registration states. Use names like Demo Patient 01 and references like DEMO-001. Real names and extra data fields are not accepted by the API. Browser CI checks registration, persistence after reload and duplicate rejection on desktop and mobile.
