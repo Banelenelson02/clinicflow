@@ -35,8 +35,8 @@ describe('ClinicFlow workspace', () => {
   it('navigates to planned pages without inventing patient data', async () => {
     openApp();
     const navigation = screen.getByRole('navigation', { name: 'Main navigation' });
-    fireEvent.click(within(navigation).getByRole('link', { name: 'Patients' }));
-    expect(await screen.findByRole('heading', { name: 'Patients' })).toBeInTheDocument();
+    fireEvent.click(within(navigation).getByRole('link', { name: 'Appointments' }));
+    expect(await screen.findByRole('heading', { name: 'Appointments' })).toBeInTheDocument();
     expect(screen.getByText(/No patient records or actions/)).toBeInTheDocument();
   });
   it('handles unknown routes', () => {

@@ -1,4 +1,6 @@
 import express, { type ErrorRequestHandler } from "express";
+import { patientRoutes } from "./routes/patients.js";
+import { ApiError } from "./utils/ApiError.js";
 
 /** Construct the app without starting a server, so tests can exercise it. */
 export function createApp(isDatabaseConnected: () => boolean = () => false) {
@@ -23,6 +25,8 @@ export function createApp(isDatabaseConnected: () => boolean = () => false) {
     res.status(200).json({ data: { status: "ready", database: "connected" } });
   });
 
+  app.use("/api/v1/patients", patientRoutes(isDatabaseConnected));
+
   app.use((_req, res) => {
     res.status(404).json({
       error: { code: "NOT_FOUND", message: "Route not found" },
@@ -32,6 +36,11 @@ export function createApp(isDatabaseConnected: () => boolean = () => false) {
   const handleError: ErrorRequestHandler = (err, _req, res, next) => {
     if (res.headersSent) {
       next(err);
+      return;
+    }
+
+    if (err instanceof ApiError) {
+      res.status(err.status).json({ error: { code: err.code, message: err.message } });
       return;
     }
 

@@ -13,7 +13,24 @@ try {
     assert.equal(await page.getByText('Connected', { exact: true }).count(), 2);
     assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth), true);
     const nav = page.getByRole('navigation', { name: 'Main navigation' });
-    for (const title of ['Patients', 'Appointments', 'Patient queue']) {
+    await nav.getByRole('link', { name: 'Patients', exact: true }).click();
+    await page.getByRole('heading', { name: 'Patients', exact: true }).waitFor();
+    const reference = 'DEMO-' + width;
+    const name = 'Demo Patient ' + width;
+    const register = page.getByRole('button', { name: 'Register patient', exact: true });
+    await page.getByLabel('Fictional display name').fill(name);
+    await page.getByLabel('Demo reference').fill(reference);
+    await register.click();
+    await page.getByText(name + ' registered successfully.', { exact: true }).waitFor();
+    await page.getByRole('cell', { name: reference, exact: true }).waitFor();
+    await page.reload();
+    await page.getByRole('cell', { name: reference, exact: true }).waitFor();
+    await page.getByLabel('Fictional display name').fill(name);
+    await page.getByLabel('Demo reference').fill(reference);
+    await register.click();
+    await page.getByRole('alert').filter({ hasText: 'already registered' }).waitFor();
+    assert.equal(await page.getByRole('cell', { name: reference, exact: true }).count(), 1);
+    for (const title of ['Appointments', 'Patient queue']) {
       await nav.getByRole('link', { name: title, exact: true }).click();
       await page.getByRole('heading', { name: title, exact: true }).waitFor();
       await page.getByText('In development', { exact: true }).waitFor();

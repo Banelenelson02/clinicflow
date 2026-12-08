@@ -9,12 +9,12 @@ Follow the [implementation guide](implementation.md) for branch-by-branch work a
 - [x] Create repository, architecture, API contract and file-by-file implementation guides.
 - [x] Initialize Express/TypeScript backend and test health endpoint (PR #1; CI passed).
 - [x] Configure environment variables, MongoDB connection and isolated test database (PR #2; PR and main CI passed).
-- [ ] Initialize React, TypeScript and Tailwind frontend (implemented; pending CI).
-- [ ] Create shared Axios client (implemented; pending CI).
+- [x] Initialize React, TypeScript and Tailwind frontend (PR #3; PR CI passed).
+- [x] Create shared Axios client (PR #3; PR CI passed).
 
 ## Phase 2: vertical feature slices
 
-- [ ] Patient schema, registration API, frontend form/list and tests.
+- [ ] Patient schema, registration API, frontend form/list and tests (implemented; pending CI).
 - [ ] Appointment schema, booking API, frontend form/table and tests.
 - [ ] Atomic status transitions, queue API, frontend queue and tests.
 - [ ] Daily statistics API, dashboard and tests.
