@@ -1,30 +1,40 @@
 import { createApp } from "./app.js";
+import { loadConfig } from "./config/env.js";
+import { connectDatabase, disconnectDatabase, isDatabaseConnected } from "./config/database.js";
 
-const rawPort = process.env.PORT ?? "4000";
-const port = Number(rawPort);
+async function main() {
+  const config = loadConfig();
+  await connectDatabase(config);
+  const server = createApp(isDatabaseConnected).listen(config.PORT, "127.0.0.1");
+  server.once("listening", () => {
+    console.log(`ClinicFlow API listening on http://127.0.0.1:${config.PORT}`);
+  });
+  server.once("error", () => {
+    console.error("Unable to start ClinicFlow API");
+    void disconnectDatabase().catch(() => console.error("Database disconnect failed"));
+    process.exitCode = 1;
+  });
 
-if (!/^\d+$/.test(rawPort) || !Number.isInteger(port) || port < 1 || port > 65535) {
-  throw new Error("PORT must be an integer between 1 and 65535");
+  let stopping = false;
+  function shutdown() {
+    if (stopping) return;
+    stopping = true;
+    server.close((error) => {
+      if (error) process.exitCode = 1;
+      void disconnectDatabase().catch(() => {
+        console.error("Database disconnect failed");
+        process.exitCode = 1;
+      });
+    });
+  }
+
+  process.once("SIGINT", shutdown);
+  process.once("SIGTERM", shutdown);
 }
 
-// Bind locally until the project has an approved deployment configuration.
-const server = createApp().listen(port, "127.0.0.1", () => {
-  console.log(`ClinicFlow API listening on http://127.0.0.1:${port}`);
-});
-
-server.on("error", (error) => {
-  console.error("Unable to start ClinicFlow API:", error.message);
+main().catch(async () => {
+  // Do not print driver errors: they may contain connection details.
+  console.error("Startup failed. Check environment configuration and MongoDB availability.");
+  await disconnectDatabase().catch(() => {});
   process.exitCode = 1;
 });
-
-function shutdown() {
-  server.close((error) => {
-    if (error) {
-      console.error("Server shutdown failed:", error.message);
-      process.exitCode = 1;
-    }
-  });
-}
-
-process.once("SIGINT", shutdown);
-process.once("SIGTERM", shutdown);
