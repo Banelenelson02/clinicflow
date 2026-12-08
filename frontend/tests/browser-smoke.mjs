@@ -30,7 +30,26 @@ try {
     await register.click();
     await page.getByRole('alert').filter({ hasText: 'already registered' }).waitFor();
     assert.equal(await page.getByRole('cell', { name: reference, exact: true }).count(), 1);
-    for (const title of ['Appointments', 'Patient queue']) {
+    await nav.getByRole('link', { name: 'Appointments', exact: true }).click();
+    await page.getByRole('heading', { name: 'Appointments', exact: true }).waitFor();
+    await page.getByLabel('Schedule date (SAST)').fill('2026-12-12');
+    const patientSelect = page.getByLabel('Patient', { exact: true });
+    await patientSelect.locator('option').filter({ hasText: name + ' (' + reference + ')' }).waitFor({ state: 'attached' });
+    await patientSelect.selectOption({ label: name + ' (' + reference + ')' });
+    await page.getByLabel('Visit time (SAST)').fill('09:00');
+    const book = page.getByRole('button', { name: 'Book appointment', exact: true });
+    await book.click();
+    await page.getByText('Appointment booked successfully.', { exact: true }).waitFor();
+    await page.getByRole('cell', { name, exact: true }).waitFor();
+    await page.reload();
+    await page.getByLabel('Schedule date (SAST)').fill('2026-12-12');
+    await page.getByRole('cell', { name, exact: true }).waitFor();
+    await patientSelect.selectOption({ label: name + ' (' + reference + ')' });
+    await page.getByLabel('Visit time (SAST)').fill('09:00');
+    await book.click();
+    await page.getByRole('alert').filter({ hasText: 'already has a booking' }).waitFor();
+    assert.equal(await page.getByRole('cell', { name, exact: true }).count(), 1);
+    for (const title of ['Patient queue']) {
       await nav.getByRole('link', { name: title, exact: true }).click();
       await page.getByRole('heading', { name: title, exact: true }).waitFor();
       await page.getByText('In development', { exact: true }).waitFor();

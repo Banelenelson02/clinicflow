@@ -14,8 +14,8 @@ Follow the [implementation guide](implementation.md) for branch-by-branch work a
 
 ## Phase 2: vertical feature slices
 
-- [ ] Patient schema, registration API, frontend form/list and tests (implemented; pending CI).
-- [ ] Appointment schema, booking API, frontend form/table and tests.
+- [x] Patient schema, registration API, frontend form/list and tests (PR #4; PR CI passed).
+- [ ] Appointment schema, booking API, frontend form/table and tests (implemented; pending CI).
 - [ ] Atomic status transitions, queue API, frontend queue and tests.
 - [ ] Daily statistics API, dashboard and tests.
 - [ ] Seed deterministic fictional records.
