@@ -1,7 +1,7 @@
 import express, { type ErrorRequestHandler } from "express";
 
 /** Construct the app without starting a server, so tests can exercise it. */
-export function createApp() {
+export function createApp(isDatabaseConnected: () => boolean = () => false) {
   const app = express();
 
   app.disable("x-powered-by");
@@ -11,6 +11,16 @@ export function createApp() {
     res.status(200).json({
       data: { status: "ok", service: "clinicflow-backend" },
     });
+  });
+
+  app.get("/ready", (_req, res) => {
+    if (!isDatabaseConnected()) {
+      res.status(503).json({
+        error: { code: "DATABASE_UNAVAILABLE", message: "Database connection is not ready" },
+      });
+      return;
+    }
+    res.status(200).json({ data: { status: "ready", database: "connected" } });
   });
 
   app.use((_req, res) => {

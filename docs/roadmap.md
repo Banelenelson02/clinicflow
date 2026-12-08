@@ -7,7 +7,7 @@ Follow the [implementation guide](implementation.md) for branch-by-branch work a
 ## Phase 1: foundation
 
 - [x] Create repository, architecture, API contract and file-by-file implementation guides.
-- [ ] Initialize Express/TypeScript backend and test health endpoint.
+- [x] Initialize Express/TypeScript backend and test health endpoint (PR #1; CI passed).
 - [ ] Configure environment variables, MongoDB connection and isolated test database.
 - [ ] Initialize React, TypeScript and Tailwind frontend.
 - [ ] Create shared Axios client.

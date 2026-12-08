@@ -1,6 +1,6 @@
 # ClinicFlow backend
 
-**Status:** Express foundation implemented on the feature branch; build and test verification pending. MongoDB and domain endpoints are not implemented yet.
+**Status:** Express foundation merged and CI verified in PR #1. MongoDB connection and readiness checks implemented in Phase 3; verification pending. Domain endpoints are not implemented yet.
 
 ## Purpose
 
@@ -87,6 +87,8 @@ npm install
 npm run typecheck
 npm run build
 npm test
+cp .env.example .env
+# Start a local MongoDB instance before starting the API.
 npm run dev
 ```
 
@@ -102,6 +104,20 @@ Expected response (not a recorded test result):
 {"data":{"status":"ok","service":"clinicflow-backend"}}
 ```
 
-The server listens on loopback by default. The PORT variable can be set in the shell, e.g. PORT=4001 npm run dev; .env.example is illustrative and is not automatically loaded in this phase. The health route indicates the process is responding, not that MongoDB is connected. The app factory is tested independently of the listening server.
+The server listens on loopback by default. The PORT variable can be set in the shell, e.g. PORT=4001 npm run dev. The dev/start scripts load .env when present; shell variables take precedence. The health route indicates the process is responding, not that MongoDB is connected. The app factory is tested independently of the listening server.
 
 Five Supertest cases cover health, response headers, unknown routes, malformed JSON and oversized payloads. The backend CI workflow installs dependencies, typechecks, builds and runs tests. A dependency lockfile and ESLint configuration are still pending; commit the generated lockfile before treating installs as reproducible. 
+
+## Phase 3: MongoDB connection
+
+The backend requires MongoDB before startup. Copy .env.example to .env; use a local MongoDB instance or a restricted demo database. Mongoose connects using MONGODB_URI and explicitly selects MONGODB_DB_NAME. Do not use actual patient data. GET /health measures HTTP liveness; GET /ready returns 200 only when Mongoose reports an active connection, otherwise 503. This readiness check is connection-state based, not a fresh ping.
+
+Unit tests run with npm test without MongoDB. To run the integration tests against an isolated local instance:
+
+```bash
+TEST_MONGODB_URI=mongodb://127.0.0.1:27017 TEST_MONGODB_DB_NAME=clinicflow_test npm run test:integration
+```
+
+The integration tests verify ping and write/read/delete of a uniquely identified synthetic document. Test database names must end in _test. CI starts a temporary MongoDB service. No external database account is needed for CI.
+
+Configuration, database connection and readiness tests are added; their results must be verified before marking Phase 3 complete. The lockfile and lint setup remain pending.
