@@ -1,0 +1,72 @@
+name: Frontend CI
+on:
+  pull_request:
+    paths:
+      - 'frontend/**'
+      - 'backend/**'
+      - '.github/workflows/frontend-ci.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'frontend/**'
+      - 'backend/**'
+      - '.github/workflows/frontend-ci.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  frontend:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    services:
+      mongodb:
+        image: mongo:8.0
+        ports:
+          - 27017:27017
+        options: >-
+          --health-cmd "mongosh --quiet --eval 'db.adminCommand({ping:1})'"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install frontend and backend dependencies
+        run: |
+          for directory in frontend backend; do
+            (cd "$directory"; if [ -f package-lock.json ]; then npm ci; else npm install --no-audit --no-fund; fi) || exit 1
+          done
+      - name: Frontend unit tests and build
+        working-directory: frontend
+        run: |
+          npm test
+          npm run build
+      - name: Build backend
+        working-directory: backend
+        run: npm run build
+      - name: Install browser
+        working-directory: frontend
+        run: npx playwright install --with-deps chromium
+      - name: Start isolated backend and built frontend
+        env:
+          MONGODB_URI: mongodb://127.0.0.1:27017
+          MONGODB_DB_NAME: clinicflow_test
+          NODE_ENV: test
+          PORT: '4000'
+        run: |
+          (cd backend && npm start) >/tmp/clinicflow-api.log 2>&1 &
+          (cd frontend && npm run preview) >/tmp/clinicflow-ui.log 2>&1 &
+          for i in {1..30}; do
+            if curl -fsS http://127.0.0.1:4173/ready >/dev/null; then exit 0; fi
+            sleep 1
+          done
+          cat /tmp/clinicflow-api.log /tmp/clinicflow-ui.log
+          exit 1
+      - name: Verify desktop and mobile against real API
+        working-directory: frontend
+        run: npm run test:browser
+      - name: Show service logs on failure
+        if: failure()
+        run: cat /tmp/clinicflow-api.log /tmp/clinicflow-ui.log 2>/dev/null || true
