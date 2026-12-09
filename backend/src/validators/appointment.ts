@@ -1,3 +1,4 @@
+import { appointmentStatuses } from "../types/clinic.js";
 import { z } from "zod";
 import { dayRange } from "../utils/dayRange.js";
 
@@ -16,3 +17,5 @@ export const appointmentInput = z.object({
   }, "Appointment must fall within the supported date range"),
 }).strict();
 export type AppointmentInput = z.infer<typeof appointmentInput>;
+
+export const statusInput = z.object({ status: z.enum(appointmentStatuses) }).strict();

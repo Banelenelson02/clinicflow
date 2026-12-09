@@ -1,5 +1,5 @@
 import { Router } from "express";
-import { createAppointment, getAppointments } from "../controllers/appointmentController.js";
+import { createAppointment, getAppointments, updateStatus } from "../controllers/appointmentController.js";
 import { ApiError } from "../utils/ApiError.js";
 
 export function appointmentRoutes(isDatabaseConnected: () => boolean) {
@@ -10,5 +10,6 @@ export function appointmentRoutes(isDatabaseConnected: () => boolean) {
   });
   router.get("/", getAppointments);
   router.post("/", createAppointment);
+  router.patch("/:id/status", updateStatus);
   return router;
 }
