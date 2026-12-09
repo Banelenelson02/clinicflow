@@ -129,3 +129,7 @@ GET and POST /api/v1/patients are implemented with Zod validation, a Mongoose sc
 ## Phase 6: appointment scheduling
 
 GET and POST /api/v1/appointments support daily listing and booking an existing synthetic patient. A compound unique index prevents duplicate patient/time bookings. Multiple patients may book the same time; capacity and cancellation/rebooking policy are outside this slice. Date filters use Johannesburg UTC+02:00 and valid calendar dates in 2000–2099. Times are stored as UTC. New appointments start scheduled, with nullable lifecycle timestamps. Status transitions are deferred to Phase 7. Verification pending.
+
+## Phase 7: patient queue
+
+PATCH /api/v1/appointments/:id/status updates lifecycle states using a conditional atomic MongoDB update and server-generated timestamps. Unsupported transitions return 409, missing IDs 404, invalid input 400. GET /api/v1/queue?date=YYYY-MM-DD lists waiting and in-consultation visits scheduled for the selected Johannesburg calendar day, sorted by check-in and ID. For demo purposes lifecycle transitions may be exercised on any supported scheduled date. No cross-midnight carryover, clinic capacity enforcement, or production access controls are provided. CI verification pending.

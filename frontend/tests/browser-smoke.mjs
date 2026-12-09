@@ -49,13 +49,22 @@ try {
     await book.click();
     await page.getByRole('alert').filter({ hasText: 'already has a booking' }).waitFor();
     assert.equal(await page.getByRole('cell', { name, exact: true }).count(), 1);
-    for (const title of ['Patient queue']) {
-      await nav.getByRole('link', { name: title, exact: true }).click();
-      await page.getByRole('heading', { name: title, exact: true }).waitFor();
-      await page.getByText('In development', { exact: true }).waitFor();
-    }
+    const visitRow = page.getByRole('row').filter({ has: page.getByRole('cell', { name, exact: true }) });
+    await visitRow.getByRole('button', { name: 'Check in', exact: true }).click();
+    await visitRow.getByText('Waiting', { exact: true }).waitFor();
+    await nav.getByRole('link', { name: 'Patient queue', exact: true }).click();
+    await page.getByLabel('Queue date (SAST)').fill('2026-12-12');
+    const waitingCard = page.getByRole('article', { name: name + ' appointment at 09:00' });
+    await waitingCard.getByRole('button', { name: 'Start consultation' }).click();
+    await waitingCard.getByRole('button', { name: 'Complete visit' }).waitFor();
     await page.reload();
-    await page.getByRole('heading', { name: 'Patient queue', exact: true }).waitFor();
+    await page.getByLabel('Queue date (SAST)').fill('2026-12-12');
+    await waitingCard.getByRole('button', { name: 'Complete visit' }).click();
+    await waitingCard.waitFor({ state: 'detached' });
+    await page.getByText('No patients in consultation.').waitFor();
+    await nav.getByRole('link', { name: 'Appointments', exact: true }).click();
+    await page.getByLabel('Schedule date (SAST)').fill('2026-12-12');
+    await visitRow.getByText('Completed', { exact: true }).waitFor();
     await nav.getByRole('link', { name: 'Overview', exact: true }).click();
     await page.getByText('Connected', { exact: true }).nth(1).waitFor();
     assert.deepEqual(errors, []);

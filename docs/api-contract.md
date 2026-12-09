@@ -1,6 +1,6 @@
 # API contract (planned)
 
-Backend domain base URL: http://127.0.0.1:4000/api/v1. Frontend Axios uses a same-origin base URL of / and Vite proxies /api, /health and /ready to Express. Health, readiness, patient registration and appointment booking/listing endpoints are implemented; status updates, queue and statistics remain planned.
+Backend domain base URL: http://127.0.0.1:4000/api/v1. Frontend Axios uses a same-origin base URL of / and Vite proxies /api, /health and /ready to Express. Health, readiness, patient registration and appointment booking/listing endpoints are implemented; status updates and queue endpoints are implemented; statistics remain planned.
 
 GET /health returns 200 with { "data": { "status": "ok", "service": "clinicflow-backend" } }. GET /ready returns 200 with { "data": { "status": "ready", "database": "connected" } } when Mongoose reports a connected state, or 503 with a DATABASE_UNAVAILABLE error otherwise.
 

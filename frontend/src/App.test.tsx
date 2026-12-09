@@ -4,6 +4,7 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 import App from './App';
 import { getSystemStatus } from './api/system';
 
+vi.mock('./api/queue', () => ({ listQueue: vi.fn().mockResolvedValue([]) }));
 vi.mock('./api/system', () => ({ getSystemStatus: vi.fn() }));
 const mockStatus = vi.mocked(getSystemStatus);
 function openApp(path = '/') {
@@ -32,12 +33,12 @@ describe('ClinicFlow workspace', () => {
     expect(await screen.findByText('Unavailable')).toBeInTheDocument();
     expect(mockStatus).toHaveBeenCalledTimes(2);
   });
-  it('navigates to planned pages without inventing patient data', async () => {
+  it('navigates to the queue without inventing patient data', async () => {
     openApp();
     const navigation = screen.getByRole('navigation', { name: 'Main navigation' });
     fireEvent.click(within(navigation).getByRole('link', { name: 'Patient queue' }));
     expect(await screen.findByRole('heading', { name: 'Patient queue' })).toBeInTheDocument();
-    expect(screen.getByText(/No patient records or actions/)).toBeInTheDocument();
+    expect(await screen.findByText('No patients waiting.')).toBeInTheDocument();
   });
   it('handles unknown routes', () => {
     openApp('/unknown');

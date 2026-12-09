@@ -111,3 +111,7 @@ The Patients page calls GET and POST /api/v1/patients via Axios. It shows loadin
 ## Phase 6: appointment scheduling
 
 Choose a date in the Appointments workspace, select a registered demo patient and enter a visit time in SAST. Axios calls GET /api/v1/appointments with the date filter and POST /api/v1/appointments with an explicit +02:00 timestamp. The schedule displays persisted bookings sorted by time, with status badges. Check-in and consultation controls are intentionally deferred to Phase 7. CI checks booking, reload persistence and duplicate rejection. Verification pending.
+
+## Phase 7: patient queue
+
+Check in or cancel scheduled visits from Appointments. Select the same calendar day in Patient queue to start or complete consultations, or cancel waiting visits. The queue displays waiting visits in check-in order and separates active consultations. Axios PATCH requests persist lifecycle changes; the UI reloads data after each action and supports manual refresh for changes from elsewhere. This is not a push-based real-time system. CI verification pending.
