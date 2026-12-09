@@ -60,7 +60,7 @@ export default function AppointmentsPage() {
   }
 
   return <>
-    <PageHeading eyebrow="CLINIC OPERATIONS" title="Appointments" description="Schedule fictional patient visits and review the daily clinic schedule." />
+    <PageHeading eyebrow="CLINIC OPERATIONS" title="Appointments" description={demoReadOnly ? "Review fictional appointments in the daily clinic schedule." : "Schedule fictional patient visits and review the daily clinic schedule."} />
     <div className="panel date-toolbar"><label htmlFor="schedule-date">Schedule date (SAST)</label><input id="schedule-date" type="date" min="2000-01-01" max="2099-12-31" value={day} disabled={busy} onChange={event => changeDay(event.target.value)} /><button type="button" className="secondary-button" onClick={() => changeDay(johannesburgToday())} disabled={busy}>Today</button></div>
     {!validDay(day) && <p className="notice" role="alert">Select a valid date between 2000 and 2099.</p>}
     <div className={demoReadOnly ? "readonly-grid" : "patient-grid"}>

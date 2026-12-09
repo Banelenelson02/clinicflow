@@ -32,7 +32,7 @@ export default function PatientsPage() {
   }, [revision]);
 
   return <>
-    <PageHeading eyebrow="CLINIC OPERATIONS" title="Patients" description="Register and view fictional patients in the clinic directory." />
+    <PageHeading eyebrow="CLINIC OPERATIONS" title="Patients" description={demoReadOnly ? "Explore fictional patients in the clinic directory." : "Register and view fictional patients in the clinic directory."} />
     <p className="notice" role="note">Educational demo only. Never enter real patient information or medical records.</p>
     <div className={demoReadOnly ? "readonly-grid" : "patient-grid"}>
       {!demoReadOnly && <PatientForm onRegistered={refresh} disabled={loading || Boolean(error)} />}

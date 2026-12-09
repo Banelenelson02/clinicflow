@@ -33,5 +33,13 @@ describe("deterministic demo fixture seed", () => {
     expect(await getDailyStats(day)).toEqual(first);
     expect(await Patient.countDocuments({ demoReference: { $in: references } })).toBe(8);
     expect(first).toMatchObject({ total: 8, scheduled: 2, waiting: 2, inConsultation: 1, completed: 2, cancelled: 1, averageWaitMinutes: 10, waitSampleCount: 3 });
+    const patient = await Patient.findOne({ demoReference: "DEMO-9004" });
+    if (!patient) throw new Error("Missing seed patient");
+    const appointment = await Appointment.findOne({ patientId: patient._id, scheduledAt: new Date("2091-01-15T07:15:00Z") });
+    if (!appointment) throw new Error("Missing seed appointment");
+    await Appointment.updateOne({ _id: appointment._id }, { $set: { status: "cancelled" } });
+    await seedDemo(day);
+    expect((await Appointment.findById(appointment._id))?.status).toBe("cancelled");
+    expect(await getDailyStats(day)).toMatchObject({ total: 8, waiting: 1, cancelled: 2 });
   });
 });
