@@ -115,3 +115,7 @@ Choose a date in the Appointments workspace, select a registered demo patient an
 ## Phase 7: patient queue
 
 Check in or cancel scheduled visits from Appointments. Select the same calendar day in Patient queue to start or complete consultations, or cancel waiting visits. The queue displays waiting visits in check-in order and separates active consultations. Axios PATCH requests persist lifecycle changes; the UI reloads data after each action and supports manual refresh for changes from elsewhere. This is not a push-based real-time system. CI verification pending.
+
+## Phase 8: daily analytics
+
+The overview's Daily activity panel calls GET /api/v1/stats/daily?date=YYYY-MM-DD with Axios. It displays total and per-status visit counts, average waiting time, valid sample count and a proportional status breakdown. Failed requests do not display misleading zero values; days with no valid wait samples show Not measured. Date selection and manual refresh are supported. Browser CI verifies counts after completing the patient journey. Verification pending.

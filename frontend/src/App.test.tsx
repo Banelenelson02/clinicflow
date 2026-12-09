@@ -4,6 +4,7 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 import App from './App';
 import { getSystemStatus } from './api/system';
 
+vi.mock('./api/stats', () => ({ getDailyStats: vi.fn(async (date: string) => ({ date, total: 0, scheduled: 0, waiting: 0, inConsultation: 0, completed: 0, cancelled: 0, averageWaitMinutes: null, waitSampleCount: 0 })) }));
 vi.mock('./api/queue', () => ({ listQueue: vi.fn().mockResolvedValue([]) }));
 vi.mock('./api/system', () => ({ getSystemStatus: vi.fn() }));
 const mockStatus = vi.mocked(getSystemStatus);
@@ -17,7 +18,7 @@ describe('ClinicFlow workspace', () => {
     openApp();
     expect(screen.getByRole('heading', { name: 'Every visit starts here.' })).toBeInTheDocument();
     expect(await screen.findAllByText('Connected')).toHaveLength(2);
-    expect(screen.getAllByLabelText('Not available')).toHaveLength(4);
+    expect(await screen.findByText('No appointments on this date.')).toBeInTheDocument();
   });
   it('shows unavailable connections without fake statistics', async () => {
     mockStatus.mockResolvedValue({ api: false, database: false });

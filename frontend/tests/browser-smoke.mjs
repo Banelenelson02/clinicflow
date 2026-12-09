@@ -67,6 +67,12 @@ try {
     await visitRow.getByText('Completed', { exact: true }).waitFor();
     await nav.getByRole('link', { name: 'Overview', exact: true }).click();
     await page.getByText('Connected', { exact: true }).nth(1).waitFor();
+    await page.getByLabel('Activity date (SAST)').fill('2026-12-12');
+    const completedMetric = page.getByRole('group', { name: 'Completed visits', exact: true });
+    await completedMetric.getByText(width === 390 ? '1' : '2', { exact: true }).waitFor();
+    await page.getByRole('group', { name: 'Average wait', exact: true }).getByText(/^[0-9]+\.[0-9] min$/).waitFor();
+    await page.getByText('Appointment status breakdown', { exact: true }).waitFor();
+    assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth), true);
     assert.deepEqual(errors, []);
     await page.close();
     console.log('Browser smoke passed at width ' + width);
