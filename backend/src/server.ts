@@ -6,13 +6,16 @@ import { connectDatabase, disconnectDatabase, isDatabaseConnected } from "./conf
 
 async function main() {
   const config = loadConfig();
-  await connectDatabase(config);
+  const readOnly = config.NODE_ENV === "production";
+  await connectDatabase(config, readOnly);
   // Ensure the uniqueness constraint is ready before accepting registrations.
-  await Patient.init();
-  await Appointment.init();
-  const server = createApp(isDatabaseConnected).listen(config.PORT, "127.0.0.1");
+  if (!readOnly) {
+    await Patient.init();
+    await Appointment.init();
+  }
+  const server = createApp(isDatabaseConnected, { readOnly, frontendDist: config.FRONTEND_DIST }).listen(config.PORT, config.HOST);
   server.once("listening", () => {
-    console.log(`ClinicFlow API listening on http://127.0.0.1:${config.PORT}`);
+    console.log(`ClinicFlow API listening on http://${config.HOST}:${config.PORT}`);
   });
   server.once("error", () => {
     console.error("Unable to start ClinicFlow API");
