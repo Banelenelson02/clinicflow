@@ -1,6 +1,6 @@
-# API contract (planned)
+# API contract
 
-Backend domain base URL: http://127.0.0.1:4000/api/v1. Frontend Axios uses a same-origin base URL of / and Vite proxies /api, /health and /ready to Express. Health, readiness, patient registration and appointment booking/listing endpoints are implemented; status updates and queue endpoints are implemented; statistics remain planned.
+Backend domain base URL: http://127.0.0.1:4000/api/v1. Frontend Axios uses a same-origin base URL of / and Vite proxies /api, /health and /ready to Express. Health, readiness, patient registration, appointment booking/listing, status updates, queue and daily statistics endpoints are implemented.
 
 GET /health returns 200 with { "data": { "status": "ok", "service": "clinicflow-backend" } }. GET /ready returns 200 with { "data": { "status": "ready", "database": "connected" } } when Mongoose reports a connected state, or 503 with a DATABASE_UNAVAILABLE error otherwise.
 
@@ -40,7 +40,7 @@ GET /stats/daily?date=2026-12-12 returns:
 ```json
 {"data":{"date":"2026-12-12","total":5,"scheduled":1,"waiting":1,"inConsultation":1,"completed":1,"cancelled":1,"averageWaitMinutes":12.5,"waitSampleCount":2}}
 ```
-Count appointments scheduled on the selected Johannesburg day. Mean wait is consultationStartedAt minus checkedInAt in minutes, averaged across valid non-negative observations; null when none. Example figures are illustrative, not measured data.
+Count appointments scheduled on the selected Johannesburg day. Mean wait is consultationStartedAt minus checkedInAt in minutes, averaged across valid non-negative observations; null when none. A zero-minute observation counts as a valid sample. Counts describe the current state of visits scheduled that day, not historical snapshots. Example figures are illustrative, not measured data.
 
 ## Shared constraints
 

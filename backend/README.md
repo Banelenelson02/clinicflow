@@ -133,3 +133,7 @@ GET and POST /api/v1/appointments support daily listing and booking an existing 
 ## Phase 7: patient queue
 
 PATCH /api/v1/appointments/:id/status updates lifecycle states using a conditional atomic MongoDB update and server-generated timestamps. Unsupported transitions return 409, missing IDs 404, invalid input 400. GET /api/v1/queue?date=YYYY-MM-DD lists waiting and in-consultation visits scheduled for the selected Johannesburg calendar day, sorted by check-in and ID. For demo purposes lifecycle transitions may be exercised on any supported scheduled date. No cross-midnight carryover, clinic capacity enforcement, or production access controls are provided. CI verification pending.
+
+## Phase 8: daily analytics
+
+GET /api/v1/stats/daily?date=YYYY-MM-DD uses a MongoDB aggregation pipeline to match Johannesburg scheduled-day boundaries, count each appointment status and average non-negative check-in-to-consultation intervals. Missing or invalid timestamps are excluded from the average; no observations returns null, not zero. The endpoint returns current status counts for appointments scheduled on that day, not historical snapshots. CI verification pending.

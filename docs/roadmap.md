@@ -16,8 +16,8 @@ Follow the [implementation guide](implementation.md) for branch-by-branch work a
 
 - [x] Patient schema, registration API, frontend form/list and tests (PR #4; PR CI passed).
 - [x] Appointment schema, booking API, frontend form/table and tests (PR #5; PR and main CI passed).
-- [ ] Atomic status transitions, queue API, frontend queue and tests (implemented; pending CI).
-- [ ] Daily statistics API, dashboard and tests.
+- [x] Atomic status transitions, queue API, frontend queue and tests (PR #6; PR CI passed).
+- [ ] Daily statistics API, dashboard and tests (implemented; pending CI).
 - [ ] Seed deterministic fictional records.
 
 ## Phase 3: demo and quality
