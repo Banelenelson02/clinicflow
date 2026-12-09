@@ -17,8 +17,8 @@ Follow the [implementation guide](implementation.md) for branch-by-branch work a
 - [x] Patient schema, registration API, frontend form/list and tests (PR #4; PR CI passed).
 - [x] Appointment schema, booking API, frontend form/table and tests (PR #5; PR and main CI passed).
 - [x] Atomic status transitions, queue API, frontend queue and tests (PR #6; PR CI passed).
-- [ ] Daily statistics API, dashboard and tests (implemented; pending CI).
-- [ ] Seed deterministic fictional records.
+- [x] Daily statistics API, dashboard and tests (PR #7; PR CI passed).
+- [ ] Seed deterministic fictional records (implemented; pending CI).
 
 ## Phase 3: demo and quality
 
@@ -26,7 +26,7 @@ Follow the [implementation guide](implementation.md) for branch-by-branch work a
 - [ ] Run lint, build, unit and integration tests.
 - [ ] Verify cross-service acceptance scenarios.
 - [ ] Add GitHub Actions CI, screenshots and verified setup instructions.
-- [ ] Publish a restricted or read-only synthetic demo if feasible.
+- [ ] Verify Docker read-only demo and publish a hosted synthetic preview (Docker implementation pending CI).
 - [ ] Update README to reflect only implemented features.
 
 ## Learning checkpoints

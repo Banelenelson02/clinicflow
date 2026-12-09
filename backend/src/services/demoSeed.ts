@@ -24,6 +24,7 @@ export async function seedDemo(day: string) {
       { $setOnInsert: { displayName: "Demo Patient " + number, demoReference: "DEMO-" + number } },
       { upsert: true, new: true, runValidators: true, timestamps: { createdAt: true, updatedAt: false } },
     );
+    if (!patient) throw new Error("Unable to ensure synthetic patient fixture");
     const scheduledAt = new Date(start.getTime() + (fixture.hour * 60 + fixture.minute) * 60000);
     const checkedInAt = ["waiting", "in_consultation", "completed"].includes(fixture.status)
       ? new Date(scheduledAt.getTime() - 5 * 60000) : null;

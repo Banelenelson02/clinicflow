@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { RefreshCw } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import PageHeading from '../components/ui/PageHeading';
+import { demoReadOnly, initialWorkspaceDay } from '../config/demo';
 import QueueList from '../components/queue/QueueList';
 import { listQueue } from '../api/queue';
 import { updateAppointmentStatus } from '../api/appointments';
@@ -10,7 +11,7 @@ import { johannesburgToday, validDay } from '../utils/dates';
 import type { AppointmentStatus, QueueEntry } from '../types/clinic';
 
 export default function QueuePage() {
-  const [day, setDay] = useState(johannesburgToday);
+  const [day, setDay] = useState(initialWorkspaceDay);
   const [entries, setEntries] = useState<QueueEntry[]>([]);
   const [loading, setLoading] = useState(true);
   const [busy, setBusy] = useState(false);
@@ -39,7 +40,7 @@ export default function QueuePage() {
     setDay(value); setEntries([]); setError(''); setActionError(''); setLoading(validDay(value));
   }
   async function changeStatus(id: string, status: AppointmentStatus) {
-    if (busy || loading) return;
+    if (demoReadOnly || busy || loading) return;
     setBusy(true); setActionError('');
     try { await updateAppointmentStatus(id, status); }
     catch (error) { setActionError(describeApiError(error)); }

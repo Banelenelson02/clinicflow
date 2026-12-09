@@ -1,0 +1,26 @@
+# Local read-only portfolio preview. MongoDB is not exposed to the host.
+services:
+  mongo:
+    image: mongo:8.0
+    volumes:
+      - clinicflow_demo_data:/data/db
+    healthcheck:
+      test: ["CMD", "mongosh", "--quiet", "--eval", "db.adminCommand({ping:1})"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+  app:
+    build:
+      context: .
+      args:
+        VITE_DEMO_DATE: ${CLINICFLOW_DEMO_DATE:-}
+    environment:
+      MONGODB_URI: mongodb://mongo:27017
+      MONGODB_DB_NAME: clinicflow_demo
+    ports:
+      - "127.0.0.1:4000:4000"
+    depends_on:
+      mongo:
+        condition: service_healthy
+volumes:
+  clinicflow_demo_data:

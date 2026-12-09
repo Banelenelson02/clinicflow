@@ -12,9 +12,9 @@
 
 ClinicFlow is a portfolio project exploring how small clinics can coordinate appointments and patient queues through a single web application. It aims to reduce administrative friction and make patient flow visible to clinic staff.
 
-**Status:** Express API and MongoDB connection verified by CI. React workspace and Axios health checks passed PR CI. Synthetic patient registration passed PR CI. Appointment booking and daily schedule passed CI. Patient queue and lifecycle transitions passed PR CI. Daily analytics are implemented on the feature branch; verification pending. Safe public deployment remains outstanding.
+**Status:** Express API and MongoDB connection verified by CI. React workspace and Axios health checks passed PR CI. Synthetic patient registration passed PR CI. Appointment booking and daily schedule passed CI. Patient queue and lifecycle transitions passed PR CI. Daily analytics passed PR CI. A read-only Docker demo and synthetic seed are implemented on the feature branch; verification pending. Hosted deployment remains outstanding.
 
-## Planned features
+## Implemented features
 
 - Patient registration using fictional patient records.
 - Appointment scheduling and check-in.
@@ -30,7 +30,7 @@ ClinicFlow is a portfolio project exploring how small clinics can coordinate app
 | Backend | Node.js, TypeScript, Express.js |
 | Database | MongoDB, Mongoose |
 | API client | Axios |
-| Testing | Vitest, Supertest, React Testing Library |
+| Testing | Vitest, Supertest, React Testing Library, Playwright |
 
 ## Architecture
 
@@ -41,7 +41,7 @@ flowchart LR
     C --> D[(MongoDB)]
 ```
 
-## Planned repository structure
+## Repository structure
 
 ```text
 clinicflow/
@@ -73,11 +73,16 @@ clinicflow/
 - [Frontend file-by-file plan](frontend/README.md)
 - [Backend file-by-file plan](backend/README.md)
 - [Testing strategy](tests/README.md)
+- [Docker and hosted demo setup](docs/deployment.md)
 - [CI and Git workflow](.github/README.md)
 
 ## Getting started
 
 Use Node.js 22 (22.12+), npm and a local MongoDB instance. Follow the [backend setup](backend/README.md) and [frontend setup](frontend/README.md). Start the backend on port 4000 and the frontend on port 5173 in separate terminals. Vite proxies local API requests to Express. The dashboard displays actual API and database connectivity; the Patients page registers and lists fictional records. The Appointments page supports booking and daily listing. The Queue page supports consultation and completion after check-in; refresh manually to see changes made by other users. No public deployment is configured.
+
+## Docker preview
+
+Follow the [deployment guide](docs/deployment.md) for a seeded, read-only preview using Docker Compose and instructions for a hosted MongoDB Atlas demo. Local writable development remains separate. The public demo URL is not configured yet.
 
 ## Privacy and safety
 
