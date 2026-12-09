@@ -12,7 +12,7 @@
 
 ClinicFlow is a portfolio project exploring how small clinics can coordinate appointments and patient queues through a single web application. It aims to reduce administrative friction and make patient flow visible to clinic staff.
 
-**Status:** Express API and MongoDB connection verified by CI. React workspace and Axios health checks passed PR CI. Synthetic patient registration passed PR CI. Appointment booking and daily schedule are implemented on the feature branch; verification pending. Queue operations, analytics and public deployment are not yet implemented.
+**Status:** Express API and MongoDB connection verified by CI. React workspace and Axios health checks passed PR CI. Synthetic patient registration passed PR CI. Appointment booking and daily schedule passed CI. Patient queue and lifecycle transitions are implemented on the feature branch; verification pending. Analytics and public deployment remain outstanding.
 
 ## Planned features
 
@@ -77,7 +77,7 @@ clinicflow/
 
 ## Getting started
 
-Use Node.js 22 (22.12+), npm and a local MongoDB instance. Follow the [backend setup](backend/README.md) and [frontend setup](frontend/README.md). Start the backend on port 4000 and the frontend on port 5173 in separate terminals. Vite proxies local API requests to Express. The dashboard displays actual API and database connectivity; the Patients page registers and lists fictional records. The Appointments page supports booking and daily listing. The queue page remains a placeholder. No public deployment is configured.
+Use Node.js 22 (22.12+), npm and a local MongoDB instance. Follow the [backend setup](backend/README.md) and [frontend setup](frontend/README.md). Start the backend on port 4000 and the frontend on port 5173 in separate terminals. Vite proxies local API requests to Express. The dashboard displays actual API and database connectivity; the Patients page registers and lists fictional records. The Appointments page supports booking and daily listing. The Queue page supports consultation and completion after check-in; refresh manually to see changes made by other users. No public deployment is configured.
 
 ## Privacy and safety
 

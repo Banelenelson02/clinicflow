@@ -1,3 +1,5 @@
+import type { AppointmentStatus } from "../types/clinic.js";
+import { allowedPrevious, transitionFields } from "../utils/statusTransitions.js";
 import { Appointment } from "../models/Appointment.js";
 import { Patient } from "../models/Patient.js";
 import { ApiError } from "../utils/ApiError.js";
@@ -48,4 +50,19 @@ export async function bookAppointment(input: AppointmentInput) {
     }
     throw error;
   }
+}
+
+export async function changeAppointmentStatus(id: string, status: AppointmentStatus) {
+  const previous = allowedPrevious[status];
+  // One conditional database operation prevents duplicate or stale transitions.
+  const record = previous.length > 0 ? await Appointment.findOneAndUpdate(
+    { _id: id, status: { $in: previous } },
+    { $set: transitionFields(status, new Date()) },
+    { new: true, runValidators: true },
+  ).exec() : null;
+  if (record) return serializeAppointment(record);
+  if (!await Appointment.exists({ _id: id })) {
+    throw new ApiError(404, "NOT_FOUND", "Appointment not found.");
+  }
+  throw new ApiError(409, "CONFLICT", "This status change is not allowed. Refresh and try again.");
 }
