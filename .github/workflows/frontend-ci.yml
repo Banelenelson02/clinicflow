@@ -35,12 +35,12 @@ jobs:
           node-version: '22'
       - name: Install frontend and backend dependencies
         run: |
-          for directory in frontend backend; do
-            (cd "$directory"; if [ -f package-lock.json ]; then npm ci; else npm install --no-audit --no-fund; fi) || exit 1
-          done
-      - name: Frontend unit tests and build
+          npm ci --prefix frontend
+          npm ci --prefix backend
+      - name: Lint, test, and build frontend
         working-directory: frontend
         run: |
+          npm run lint
           npm test
           npm run build
       - name: Build backend
