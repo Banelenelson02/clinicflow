@@ -1,3 +1,4 @@
+import { demoReadOnly } from '../../config/demo';
 import type { AppointmentStatus, QueueEntry } from '../../types/clinic';
 import { formatVisitTime } from '../../utils/dates';
 import StatusBadge from '../ui/StatusBadge';
@@ -17,10 +18,10 @@ export default function QueueList({ entries, busy, onChangeStatus }: {
             <p className="field-hint">Scheduled {formatVisitTime(entry.scheduledAt)} · Checked in {entry.checkedInAt ? formatVisitTime(entry.checkedInAt) : '—'}</p>
             {status === 'waiting' && <p className="field-hint">Queue position {index + 1}</p>}
             {status === 'in_consultation' && entry.consultationStartedAt && <p className="field-hint">Consultation started {formatVisitTime(entry.consultationStartedAt)}</p>}
-            <div className="visit-actions">
+            {!demoReadOnly && <div className="visit-actions">
               <button type="button" className="primary-button" disabled={busy} onClick={() => onChangeStatus(entry.id, status === 'waiting' ? 'in_consultation' : 'completed')}>{status === 'waiting' ? 'Start consultation' : 'Complete visit'}</button>
               {status === 'waiting' && <button type="button" className="secondary-button" disabled={busy} onClick={() => onChangeStatus(entry.id, 'cancelled')}>Cancel booking</button>}
-            </div>
+            </div>}
           </article>
         )}
       </section>;

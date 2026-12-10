@@ -2,6 +2,7 @@ import { ArrowUpRight, CalendarDays, ClipboardList, UsersRound } from 'lucide-re
 import { Link } from 'react-router-dom';
 import PageHeading from '../components/ui/PageHeading';
 import SystemHealth from '../components/ui/SystemHealth';
+import { demoReadOnly } from '../config/demo';
 import DailyActivity from '../components/ui/DailyActivity';
 
 const features = [
@@ -14,7 +15,7 @@ export default function DashboardPage() {
   return <>
     <PageHeading eyebrow="CLINIC OVERVIEW" title="Every visit starts here." description="A single workspace for managing the flow of patients through a clinic." />
     <section className="hero-panel"><div><span className="hero-kicker">CLINICFLOW / MVP</span><h2>Built around the patient journey.</h2><p>Registration, booking and queue management come together in one simple operational workflow.</p></div><div className="journey" aria-label="Planned patient journey">{['Register', 'Schedule', 'Check in', 'Consult'].map((step, i) => <span key={step}><small>0{i + 1}</small>{step}</span>)}</div></section>
-    <section aria-label="Clinic workflows" className="feature-grid">{features.map(({ title, subtitle, icon: Icon, to }) => <Link key={to} to={to} className="feature-card"><div className="feature-card-top"><span className="feature-icon"><Icon size={23} aria-hidden="true" /></span><ArrowUpRight size={19} aria-hidden="true" /></div><h2>{title}</h2><p>{subtitle}</p><span className="planned-label">{to === '/patients' ? 'Registration available' : to === '/appointments' ? 'Booking available' : 'Queue available'}</span></Link>)}</section>
+    <section aria-label="Clinic workflows" className="feature-grid">{features.map(({ title, subtitle, icon: Icon, to }) => <Link key={to} to={to} className="feature-card"><div className="feature-card-top"><span className="feature-icon"><Icon size={23} aria-hidden="true" /></span><ArrowUpRight size={19} aria-hidden="true" /></div><h2>{title}</h2><p>{subtitle}</p><span className="planned-label">{demoReadOnly ? 'View demo records' : to === '/patients' ? 'Registration available' : to === '/appointments' ? 'Booking available' : 'Queue available'}</span></Link>)}</section>
     <SystemHealth />
     <DailyActivity />
   </>;

@@ -1,0 +1,62 @@
+name: Demo Docker CI
+on:
+  pull_request:
+    paths:
+      - 'backend/**'
+      - 'frontend/**'
+      - 'Dockerfile'
+      - '.dockerignore'
+      - 'compose.yaml'
+      - '.github/workflows/demo-ci.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'backend/**'
+      - 'frontend/**'
+      - 'Dockerfile'
+      - '.dockerignore'
+      - 'compose.yaml'
+      - '.github/workflows/demo-ci.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  demo:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env:
+      CLINICFLOW_DEMO_DATE: '2092-01-15'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Build demo image
+        run: docker compose build app
+      - name: Start database and seed twice
+        run: |
+          docker compose up -d mongo
+          docker compose run --rm -e DEMO_SEED_CONFIRM=clinicflow_demo app node dist/scripts/seedDemo.js "$CLINICFLOW_DEMO_DATE"
+          docker compose run --rm -e DEMO_SEED_CONFIRM=clinicflow_demo app node dist/scripts/seedDemo.js "$CLINICFLOW_DEMO_DATE"
+      - name: Start read-only application
+        run: |
+          docker compose up -d app
+          for i in {1..40}; do
+            if curl -fsS http://127.0.0.1:4000/ready >/dev/null; then exit 0; fi
+            sleep 2
+          done
+          exit 1
+      - name: Install browser dependencies
+        working-directory: frontend
+        run: |
+          if [ -f package-lock.json ]; then npm ci --no-audit --no-fund; else npm install --no-audit --no-fund; fi
+          npx playwright install --with-deps chromium
+      - name: Verify read-only seeded demo
+        working-directory: frontend
+        run: node tests/readonly-smoke.mjs
+      - name: Show logs on failure
+        if: failure()
+        run: docker compose logs --tail=100
+      - name: Remove disposable test database
+        if: always()
+        run: docker compose down -v

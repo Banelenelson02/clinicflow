@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { RefreshCw } from 'lucide-react';
+import { initialWorkspaceDay } from '../../config/demo';
 import { getDailyStats } from '../../api/stats';
 import { describeApiError } from '../../api/client';
 import { johannesburgToday, validDay } from '../../utils/dates';
@@ -40,7 +41,7 @@ function ActivityMetrics({ stats }: { stats: DailyStats }) {
 }
 
 export default function DailyActivity() {
-  const [date, setDate] = useState(johannesburgToday);
+  const [date, setDate] = useState(initialWorkspaceDay);
   const [stats, setStats] = useState<DailyStats | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');

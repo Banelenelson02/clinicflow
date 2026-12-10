@@ -1,6 +1,8 @@
 import { z } from "zod";
 
 const schema = z.object({
+  HOST: z.enum(["127.0.0.1", "0.0.0.0"]).default("127.0.0.1"),
+  FRONTEND_DIST: z.string().trim().min(1).optional(),
   PORT: z.string().regex(/^\d+$/).transform(Number).pipe(z.number().int().min(1).max(65535)).default("4000"),
   MONGODB_URI: z.string().trim().refine(
     (value) => /^mongodb(?:\+srv)?:\/\/.+/.test(value),
@@ -18,6 +20,12 @@ export function loadConfig(env: NodeJS.ProcessEnv = process.env) {
   }
   if (parsed.data.NODE_ENV === "test" && !parsed.data.MONGODB_DB_NAME.endsWith("_test")) {
     throw new Error("Test database name must end with _test");
+  }
+  if (parsed.data.NODE_ENV === "production" && parsed.data.MONGODB_DB_NAME !== "clinicflow_demo") {
+    throw new Error("Production demo requires the dedicated clinicflow_demo database");
+  }
+  if (parsed.data.NODE_ENV !== "production" && parsed.data.HOST !== "127.0.0.1") {
+    throw new Error("Writable development and test servers must bind to loopback");
   }
   return parsed.data;
 }

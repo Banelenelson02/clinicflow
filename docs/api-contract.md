@@ -48,4 +48,4 @@ Count appointments scheduled on the selected Johannesburg day. Mean wait is cons
 - Use ISO timestamps with explicit offsets for booking.
 - Validate all inputs at runtime, regardless of frontend types.
 - Only fictional data; no diagnoses, real identity numbers or medical history.
-- Local development API only until safe demo access controls exist.
+- Production mode blocks non-read API methods with HTTP 403 and DEMO_READ_ONLY. Writable API access is restricted to local development. Hosted preview must use a dedicated synthetic database and a read-only database account.

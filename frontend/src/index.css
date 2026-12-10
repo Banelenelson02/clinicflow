@@ -158,3 +158,6 @@ button:enabled { cursor: pointer; }
 .activity-completed { background: #24804f; }
 .activity-cancelled { background: #788b89; }
 @media (max-width: 900px) { .activity-metrics { grid-template-columns: repeat(2,minmax(0,1fr)); } }
+
+.readonly-grid { display: grid; grid-template-columns: minmax(0,1fr); gap: 16px; }
+.readonly-grid > .panel { min-width: 0; }
