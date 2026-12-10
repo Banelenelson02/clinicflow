@@ -12,7 +12,20 @@
 
 ClinicFlow is a portfolio project exploring how small clinics can coordinate appointments and patient queues through a single web application. It aims to reduce administrative friction and make patient flow visible to clinic staff.
 
-**Status:** Express API and MongoDB connection verified by CI. React workspace and Axios health checks passed PR CI. Synthetic patient registration passed PR CI. Appointment booking and daily schedule passed CI. Patient queue and lifecycle transitions passed PR CI. Daily analytics passed PR CI. A read-only Docker demo and synthetic seed are implemented on the feature branch; verification pending. Hosted deployment remains outstanding.
+**Status:** The seeded, read-only Docker demo runs locally. GitHub Actions verified the backend, frontend, and Docker demo.
+
+## Demo screenshots
+
+The dashboard shows eight fictional appointments, their current statuses, and the average patient wait.
+
+![ClinicFlow desktop dashboard showing daily activity and appointment statuses](docs/screenshots/clinicflow-desktop.jpg)
+
+<details>
+<summary>View the mobile dashboard</summary>
+
+<img src="docs/screenshots/clinicflow-mobile.jpg" alt="ClinicFlow mobile dashboard showing the same daily activity and appointment statuses" width="390">
+
+</details>
 
 ## Implemented features
 
